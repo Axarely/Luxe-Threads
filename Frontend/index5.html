@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxe Threads - Mi Carrito</title>
+  <link rel="stylesheet" href="luxe-styles.css">
+</head>
+<body class="main-container">
+  <div class="layout-container">
+    <header class="navbar">
+      <div class="navbar-content">
+        <div class="navbar-logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+          <div style="width: 1rem; height: 1rem;">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z"
+                fill="currentColor"
+              ></path>
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z"
+                fill="currentColor"
+              ></path>
+            </svg>
+          </div>
+          <h2>Luxe Threads</h2>
+        </div>
+        <nav class="navbar-nav">
+          <a href="index3.html">Tus preferencias</a>
+          <a href="index2.html">Catálogo</a>
+          <a href="index4.html">Agenda</a>
+          <a href="index5.html" class="active">Carrito</a>
+        </nav>
+      </div>
+      <div class="navbar-actions">
+        <div class="search-container">
+          <input type="text" class="search-input" placeholder="Buscar...">
+        </div>
+        <div class="navbar-buttons">
+          <button class="btn btn-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M178,32c-20.65,0-38.73,8.88-50,23.89C116.73,40.88,98.65,32,78,32A62.07,62.07,0,0,0,16,94c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,220.66,240,164,240,94A62.07,62.07,0,0,0,178,32ZM128,206.8C109.74,196.16,32,147.69,32,94A46.06,46.06,0,0,1,78,48c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,147.61,146.24,196.15,128,206.8Z"></path>
+            </svg>
+          </button>
+          <button class="btn btn-icon" onclick="window.location.href='index5.html'">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM176,88a48,48,0,0,1-96,0,8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0Z"></path>
+            </svg>
+          </button>
+        </div>
+        <div id="userProfilePic" class="user-avatar"></div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="container">
+        <div class="cart-header">
+          <h1 class="page-title">Mi Carrito de Compras</h1>
+          <div class="cart-count">
+            <span id="itemCount">0</span> artículos en tu carrito
+          </div>
+        </div>
+
+        <div class="cart-layout">
+          <!-- Lista de productos en el carrito -->
+          <div class="cart-items-section">
+            <div id="cartItems" class="cart-items">
+              <!-- Los items se cargarán dinámicamente -->
+            </div>
+            
+            <!-- Botones de acción para el carrito -->
+            <div class="cart-actions">
+              <button class="btn btn-outline" onclick="clearCart()">
+                Vaciar Carrito
+              </button>
+              <button class="btn btn-primary" onclick="window.location.href='index2.html'">
+                Continuar Comprando
+              </button>
+            </div>
+          </div>
+
+          <!-- Resumen del pedido -->
+          <div class="order-summary">
+            <h2>Resumen del Pedido</h2>
+            
+            <div class="summary-line">
+              <span>Subtotal:</span>
+              <span id="subtotal">$0.00</span>
+            </div>
+            
+            <div class="summary-line">
+              <span>Envío:</span>
+              <span id="shipping">Gratis</span>
+            </div>
+            
+            <div class="summary-line">
+              <span>Impuestos:</span>
+              <span id="taxes">$0.00</span>
+            </div>
+            
+            <hr>
+            
+            <div class="summary-line total">
+              <span>Total:</span>
+              <span id="total">$0.00</span>
+            </div>
+
+            <!-- Códigos de descuento -->
+            <div class="promo-section">
+              <h3>Código de Descuento</h3>
+              <div class="promo-input">
+                <input type="text" id="promoCode" placeholder="Ingresa tu código" class="form-input">
+                <button class="btn btn-outline" onclick="applyPromoCode()">Aplicar</button>
+              </div>
+              <div id="promoMessage" class="promo-message"></div>
+            </div>
+
+            <!-- Botón de checkout -->
+            <button class="btn btn-primary w-full checkout-btn" onclick="proceedToCheckout()">
+              Proceder al Pago
+            </button>
+
+            <!-- Información de envío -->
+            <div class="shipping-info">
+              <h3>Información de Envío</h3>
+              <ul>
+                <li>✓ Envío gratis en pedidos mayores a $100</li>
+                <li>✓ Entrega en 2-5 días hábiles</li>
+                <li>✓ Devoluciones gratuitas por 30 días</li>
+                <li>✓ Garantía de satisfacción</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Productos recomendados -->
+        <section class="recommended-products">
+          <h2>Te Podría Interesar</h2>
+          <div class="products-grid">
+            <div class="product-card">
+              <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1544966503-7cc5ac882d5e?w=300&h=400&fit=crop" alt="Elegant Blazer">
+              </div>
+              <div class="product-info">
+                <h3>Blazer Elegante</h3>
+                <p>$120.00</p>
+                <button class="btn btn-primary" onclick="addToCart('elegant-blazer', 'Blazer Elegante', 120.00)">
+                  Agregar al Carrito
+                </button>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&h=400&fit=crop" alt="Designer Handbag">
+              </div>
+              <div class="product-info">
+                <h3>Bolso de Diseñador</h3>
+                <p>$85.00</p>
+                <button class="btn btn-primary" onclick="addToCart('designer-handbag', 'Bolso de Diseñador', 85.00)">
+                  Agregar al Carrito
+                </button>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=300&h=400&fit=crop" alt="Luxury Watch">
+              </div>
+              <div class="product-info">
+                <h3>Reloj de Lujo</h3>
+                <p>$299.00</p>
+                <button class="btn btn-primary" onclick="addToCart('luxury-watch', 'Reloj de Lujo', 299.00)">
+                  Agregar al Carrito
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Luxe Threads</h3>
+            <p>Tu destino para la moda de lujo</p>
+          </div>
+          <div class="footer-section">
+            <h4>Enlaces</h4>
+            <ul>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="index2.html">Ropa</a></li>
+              <li><a href="index3.html">Preferencias</a></li>
+              <li><a href="index4.html">Agenda</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Contacto</h4>
+            <p>Email: info@luxethreads.com</p>
+            <p>Teléfono: +1 234 567 8900</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const TAX_RATE = 0.08; // 8% de impuestos
+    const FREE_SHIPPING_THRESHOLD = 100;
+
+    // Códigos de descuento válidos
+    const promoCodes = {
+      'LUXE10': { discount: 0.10, description: '10% de descuento' },
+      'FIRST20': { discount: 0.20, description: '20% de descuento primera compra' },
+      'SUMMER15': { discount: 0.15, description: '15% descuento de verano' }
+    };
+
+    let appliedPromo = null;
+
+    function loadCart() {
+      const cartItemsContainer = document.getElementById('cartItems');
+      const itemCount = document.getElementById('itemCount');
+      
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="empty-cart">
+            <div class="empty-cart-icon">🛒</div>
+            <h3>Tu carrito está vacío</h3>
+            <p>¡Explora nuestra colección y encuentra algo que te encante!</p>
+            <button class="btn btn-primary" onclick="window.location.href='index2.html'">
+              Comenzar a Comprar
+            </button>
+          </div>
+        `;
+        itemCount.textContent = '0';
+        updateOrderSummary();
+        return;
+      }
+
+      itemCount.textContent = cart.reduce((total, item) => total + item.quantity, 0);
+
+      cartItemsContainer.innerHTML = cart.map(item => `
+        <div class="cart-item" data-id="${item.id}">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1516762689617-e1cfddf819d1?w=100&h=150&fit=crop" alt="${item.name}">
+          </div>
+          <div class="item-details">
+            <h3>${item.name}</h3>
+            <p class="item-price">$${item.price.toFixed(2)}</p>
+          </div>
+          <div class="item-quantity">
+            <button class="quantity-btn" onclick="updateQuantity('${item.id}', -1)">-</button>
+            <span class="quantity">${item.quantity}</span>
+            <button class="quantity-btn" onclick="updateQuantity('${item.id}', 1)">+</button>
+          </div>
+          <div class="item-total">
+            <span class="item-total-price">$${(item.price * item.quantity).toFixed(2)}</span>
+            <button class="remove-item" onclick="removeFromCart('${item.id}')" title="Eliminar">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M216,48H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM112,168a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0ZM184,32H72a8,8,0,0,0,0,16H184a8,8,0,0,0,0-16Z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      updateOrderSummary();
+    }
+
+    function updateQuantity(itemId, change) {
+      const item = cart.find(item => item.id === itemId);
+      if (item) {
+        item.quantity += change;
+        if (item.quantity <= 0) {
+          removeFromCart(itemId);
+          return;
+        }
+        localStorage.setItem('cart', JSON.stringify(cart));
+        loadCart();
+      }
+    }
+
+    function removeFromCart(itemId) {
+      cart = cart.filter(item => item.id !== itemId);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      loadCart();
+    }
+
+    function clearCart() {
+      if (confirm('¿Estás seguro de que quieres vaciar tu carrito?')) {
+        cart = [];
+        localStorage.setItem('cart', JSON.stringify(cart));
+        appliedPromo = null;
+        loadCart();
+      }
+    }
+
+    function updateOrderSummary() {
+      const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+      const shippingCost = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : 15;
+      const discount = appliedPromo ? subtotal * appliedPromo.discount : 0;
+      const discountedSubtotal = subtotal - discount;
+      const taxes = discountedSubtotal * TAX_RATE;
+      const total = discountedSubtotal + taxes + shippingCost;
+
+      document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('shipping').textContent = shippingCost === 0 ? 'Gratis' : `$${shippingCost.toFixed(2)}`;
+      document.getElementById('taxes').textContent = `$${taxes.toFixed(2)}`;
+      document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+
+      // Mostrar descuento si está aplicado
+      const existingDiscount = document.querySelector('.discount-line');
+      if (existingDiscount) {
+        existingDiscount.remove();
+      }
+
+      if (appliedPromo) {
+        const discountLine = document.createElement('div');
+        discountLine.className = 'summary-line discount-line';
+        discountLine.innerHTML = `
+          <span>Descuento (${appliedPromo.description}):</span>
+          <span style="color: #22c55e;">-$${discount.toFixed(2)}</span>
+        `;
+        document.querySelector('.summary-line:nth-child(3)').after(discountLine);
+      }
+    }
+
+    function applyPromoCode() {
+      const promoInput = document.getElementById('promoCode');
+      const promoMessage = document.getElementById('promoMessage');
+      const code = promoInput.value.trim().toUpperCase();
+
+      if (!code) {
+        promoMessage.textContent = 'Por favor ingresa un código';
+        promoMessage.style.color = '#ef4444';
+        return;
+      }
+
+      if (promoCodes[code]) {
+        appliedPromo = promoCodes[code];
+        promoMessage.textContent = `¡Código aplicado! ${promoCodes[code].description}`;
+        promoMessage.style.color = '#22c55e';
+        promoInput.value = '';
+        updateOrderSummary();
+      } else {
+        promoMessage.textContent = 'Código inválido';
+        promoMessage.style.color = '#ef4444';
+      }
+    }
+
+    function addToCart(id, name, price) {
+      const existingItem = cart.find(item => item.id === id);
+      
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({
+          id: id,
+          name: name,
+          price: price,
+          quantity: 1
+        });
+      }
+      
+      localStorage.setItem('cart', JSON.stringify(cart));
+      loadCart();
+      alert(`${name} agregado al carrito!`);
+    }
+
+    function proceedToCheckout() {
+      if (cart.length === 0) {
+        alert('Tu carrito está vacío');
+        return;
+      }
+
+      const total = document.getElementById('total').textContent;
+      alert(`Procediendo al pago por ${total}\n\n¡Gracias por elegir Luxe Threads!\n\nEn una aplicación real, esto te redirigiría al sistema de pagos.`);
+    }
+
+    // Verificar autenticación al cargar la página
+    window.onload = function() {
+      const currentUser = localStorage.getItem('currentUser');
+      const userProfilePic = document.getElementById('userProfilePic');
+      
+      if (currentUser) {
+        const userData = JSON.parse(currentUser);
+        const loginTime = new Date(userData.loginTime);
+        const now = new Date();
+        const timeDiff = (now - loginTime) / (1000 * 60 * 60);
+        
+        if (timeDiff < 24) {
+          userProfilePic.innerHTML = `
+            <div style="background: linear-gradient(45deg, #22262a, #6e7377); width: 2.5rem; height: 2.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; cursor: pointer;" onclick="logout()">
+              ${userData.email.charAt(0).toUpperCase()}
+            </div>
+          `;
+        } else {
+          localStorage.removeItem('currentUser');
+          window.location.href = 'login.html';
+        }
+      } else {
+        window.location.href = 'login.html';
+      }
+      
+      // Cargar carrito
+      loadCart();
+    };
+
+    function logout() {
+      if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+        localStorage.removeItem('currentUser');
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+</body>
+</html>

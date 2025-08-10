@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxe Threads - Mi Agenda</title>
+  <link rel="stylesheet" href="luxe-styles.css">
+</head>
+<body class="main-container">
+  <div class="layout-container">
+    <header class="navbar">
+      <div class="navbar-content">
+        <div class="navbar-logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+          <div style="width: 1rem; height: 1rem;">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z"
+                fill="currentColor"
+              ></path>
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z"
+                fill="currentColor"
+              ></path>
+            </svg>
+          </div>
+          <h2>Luxe Threads</h2>
+        </div>
+        <nav class="navbar-nav">
+          <a href="index3.html">Tus preferencias</a>
+          <a href="index2.html">Catálogo</a>
+          <a href="index4.html" class="active">Agenda</a>
+          <a href="index5.html">Carrito</a>
+        </nav>
+      </div>
+      <div class="navbar-actions">
+        <div class="search-container">
+          <input type="text" class="search-input" placeholder="Buscar...">
+        </div>
+        <div class="navbar-buttons">
+          <button class="btn btn-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M178,32c-20.65,0-38.73,8.88-50,23.89C116.73,40.88,98.65,32,78,32A62.07,62.07,0,0,0,16,94c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,220.66,240,164,240,94A62.07,62.07,0,0,0,178,32ZM128,206.8C109.74,196.16,32,147.69,32,94A46.06,46.06,0,0,1,78,48c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,147.61,146.24,196.15,128,206.8Z"></path>
+            </svg>
+          </button>
+          <button class="btn btn-icon" onclick="window.location.href='index5.html'">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM176,88a48,48,0,0,1-96,0,8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0Z"></path>
+            </svg>
+          </button>
+        </div>
+        <div id="userProfilePic" class="user-avatar"></div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="container">
+        <div class="agenda-header">
+          <h1 class="page-title">Mi Agenda de Compras</h1>
+          <p style="margin-bottom: 2rem; color: #6e7377; font-size: 1.125rem;">
+            Planifica tus compras y no te pierdas los mejores eventos de moda
+          </p>
+          <button class="btn btn-primary" onclick="openEventModal()">
+            Agregar Nuevo Evento
+          </button>
+        </div>
+
+        <!-- Filtros de calendario -->
+        <div class="calendar-filters">
+          <div class="filter-group">
+            <label>Filtrar por:</label>
+            <select id="eventFilter" onchange="filterEvents()">
+              <option value="all">Todos los eventos</option>
+              <option value="shopping">Compras</option>
+              <option value="sale">Ofertas</option>
+              <option value="appointment">Citas</option>
+              <option value="reminder">Recordatorios</option>
+            </select>
+          </div>
+          <div class="calendar-controls">
+            <button class="btn btn-outline" onclick="changeMonth(-1)">‹ Anterior</button>
+            <h3 id="currentMonth"></h3>
+            <button class="btn btn-outline" onclick="changeMonth(1)">Siguiente ›</button>
+          </div>
+        </div>
+
+        <!-- Calendario -->
+        <div class="calendar-container">
+          <div class="calendar-grid">
+            <div class="calendar-header">
+              <div class="day-header">Dom</div>
+              <div class="day-header">Lun</div>
+              <div class="day-header">Mar</div>
+              <div class="day-header">Mié</div>
+              <div class="day-header">Jue</div>
+              <div class="day-header">Vie</div>
+              <div class="day-header">Sáb</div>
+            </div>
+            <div id="calendarDays" class="calendar-days">
+              <!-- Los días se generarán dinámicamente -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Lista de eventos próximos -->
+        <section class="upcoming-events">
+          <h2>Próximos Eventos</h2>
+          <div id="eventsList" class="events-list">
+            <!-- Los eventos se cargarán dinámicamente -->
+          </div>
+        </section>
+
+        <!-- Recordatorios importantes -->
+        <section class="reminders-section">
+          <h2>Recordatorios Importantes</h2>
+          <div class="reminders-grid">
+            <div class="reminder-card">
+              <div class="reminder-icon">🛍️</div>
+              <div class="reminder-content">
+                <h3>Rebajas de Temporada</h3>
+                <p>Las rebajas de verano comienzan en 15 días. ¡Prepara tu lista de deseos!</p>
+                <small>15 de agosto, 2025</small>
+              </div>
+            </div>
+            <div class="reminder-card">
+              <div class="reminder-icon">👗</div>
+              <div class="reminder-content">
+                <h3>Nueva Colección</h3>
+                <p>Llega la colección otoño-invierno 2025. Pre-orden disponible pronto.</p>
+                <small>25 de agosto, 2025</small>
+              </div>
+            </div>
+            <div class="reminder-card">
+              <div class="reminder-icon">📦</div>
+              <div class="reminder-content">
+                <h3>Envío Pendiente</h3>
+                <p>Tu pedido #12345 está en camino. Llegada estimada: mañana.</p>
+                <small>11 de agosto, 2025</small>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Modal para agregar eventos -->
+    <div id="eventModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Agregar Nuevo Evento</h3>
+          <button class="modal-close" onclick="closeEventModal()">&times;</button>
+        </div>
+        <form id="eventForm" class="modal-form">
+          <div class="form-group">
+            <label for="eventTitle" class="form-label">Título del Evento</label>
+            <input type="text" id="eventTitle" name="title" class="form-input" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="eventDate" class="form-label">Fecha</label>
+              <input type="date" id="eventDate" name="date" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label for="eventTime" class="form-label">Hora</label>
+              <input type="time" id="eventTime" name="time" class="form-input">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="eventType" class="form-label">Tipo de Evento</label>
+            <select id="eventType" name="type" class="form-input" required>
+              <option value="shopping">Compras</option>
+              <option value="sale">Oferta especial</option>
+              <option value="appointment">Cita</option>
+              <option value="reminder">Recordatorio</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="eventDescription" class="form-label">Descripción</label>
+            <textarea id="eventDescription" name="description" class="form-input" rows="3"></textarea>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" onclick="closeEventModal()">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar Evento</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Luxe Threads</h3>
+            <p>Tu destino para la moda de lujo</p>
+          </div>
+          <div class="footer-section">
+            <h4>Enlaces</h4>
+            <ul>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="index2.html">Ropa</a></li>
+              <li><a href="index3.html">Preferencias</a></li>
+              <li><a href="index4.html">Agenda</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Contacto</h4>
+            <p>Email: info@luxethreads.com</p>
+            <p>Teléfono: +1 234 567 8900</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let currentDate = new Date();
+    let events = JSON.parse(localStorage.getItem('agenda-events') || '[]');
+
+    // Eventos predeterminados
+    if (events.length === 0) {
+      events = [
+        {
+          id: 1,
+          title: 'Rebajas de Verano',
+          date: '2025-08-15',
+          time: '10:00',
+          type: 'sale',
+          description: 'Grandes descuentos en toda la colección de verano'
+        },
+        {
+          id: 2,
+          title: 'Cita Personal Shopper',
+          date: '2025-08-12',
+          time: '14:30',
+          type: 'appointment',
+          description: 'Sesión personalizada para renovar mi armario'
+        },
+        {
+          id: 3,
+          title: 'Nueva Colección Otoño',
+          date: '2025-08-25',
+          time: '09:00',
+          type: 'shopping',
+          description: 'Lanzamiento de la nueva colección otoño-invierno'
+        }
+      ];
+      localStorage.setItem('agenda-events', JSON.stringify(events));
+    }
+
+    function generateCalendar() {
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth();
+      
+      // Actualizar título del mes
+      const monthNames = [
+        'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+        'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+      ];
+      document.getElementById('currentMonth').textContent = `${monthNames[month]} ${year}`;
+      
+      // Generar días del calendario
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      
+      const calendarDays = document.getElementById('calendarDays');
+      calendarDays.innerHTML = '';
+      
+      // Días vacíos del inicio
+      for (let i = 0; i < firstDay; i++) {
+        const emptyDay = document.createElement('div');
+        emptyDay.className = 'calendar-day empty';
+        calendarDays.appendChild(emptyDay);
+      }
+      
+      // Días del mes
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dayElement = document.createElement('div');
+        dayElement.className = 'calendar-day';
+        dayElement.textContent = day;
+        
+        const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const dayEvents = events.filter(event => event.date === dateStr);
+        
+        if (dayEvents.length > 0) {
+          dayElement.classList.add('has-events');
+          dayElement.title = `${dayEvents.length} evento(s)`;
+        }
+        
+        // Marcar día actual
+        const today = new Date();
+        if (year === today.getFullYear() && month === today.getMonth() && day === today.getDate()) {
+          dayElement.classList.add('today');
+        }
+        
+        dayElement.onclick = () => showDayEvents(dateStr);
+        calendarDays.appendChild(dayElement);
+      }
+    }
+
+    function changeMonth(direction) {
+      currentDate.setMonth(currentDate.getMonth() + direction);
+      generateCalendar();
+    }
+
+    function showDayEvents(date) {
+      const dayEvents = events.filter(event => event.date === date);
+      if (dayEvents.length > 0) {
+        alert(`Eventos del día:\n${dayEvents.map(e => `• ${e.title} - ${e.time || 'Todo el día'}`).join('\n')}`);
+      } else {
+        alert('No hay eventos programados para este día.');
+      }
+    }
+
+    function loadUpcomingEvents() {
+      const today = new Date();
+      const upcomingEvents = events
+        .filter(event => new Date(event.date) >= today)
+        .sort((a, b) => new Date(a.date) - new Date(b.date))
+        .slice(0, 5);
+      
+      const eventsList = document.getElementById('eventsList');
+      
+      if (upcomingEvents.length === 0) {
+        eventsList.innerHTML = '<p style="text-align: center; color: #6e7377;">No hay eventos próximos</p>';
+        return;
+      }
+      
+      eventsList.innerHTML = upcomingEvents.map(event => `
+        <div class="event-card">
+          <div class="event-type ${event.type}">
+            ${getEventIcon(event.type)}
+          </div>
+          <div class="event-content">
+            <h3>${event.title}</h3>
+            <p class="event-date">${formatDate(event.date)} ${event.time ? `- ${event.time}` : ''}</p>
+            <p class="event-description">${event.description || ''}</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="deleteEvent(${event.id})">Eliminar</button>
+        </div>
+      `).join('');
+    }
+
+    function getEventIcon(type) {
+      const icons = {
+        shopping: '🛍️',
+        sale: '🏷️',
+        appointment: '📅',
+        reminder: '⏰'
+      };
+      return icons[type] || '📌';
+    }
+
+    function formatDate(dateStr) {
+      const date = new Date(dateStr);
+      return date.toLocaleDateString('es-ES', { 
+        weekday: 'long', 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+      });
+    }
+
+    function openEventModal() {
+      document.getElementById('eventModal').style.display = 'flex';
+    }
+
+    function closeEventModal() {
+      document.getElementById('eventModal').style.display = 'none';
+      document.getElementById('eventForm').reset();
+    }
+
+    function deleteEvent(eventId) {
+      if (confirm('¿Estás seguro de que quieres eliminar este evento?')) {
+        events = events.filter(event => event.id !== eventId);
+        localStorage.setItem('agenda-events', JSON.stringify(events));
+        loadUpcomingEvents();
+        generateCalendar();
+      }
+    }
+
+    function filterEvents() {
+      const filter = document.getElementById('eventFilter').value;
+      // Implementar filtrado aquí
+      loadUpcomingEvents();
+    }
+
+    // Event form submission
+    document.getElementById('eventForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(this);
+      const newEvent = {
+        id: Date.now(),
+        title: formData.get('title'),
+        date: formData.get('date'),
+        time: formData.get('time'),
+        type: formData.get('type'),
+        description: formData.get('description')
+      };
+      
+      events.push(newEvent);
+      localStorage.setItem('agenda-events', JSON.stringify(events));
+      
+      closeEventModal();
+      generateCalendar();
+      loadUpcomingEvents();
+      
+      alert('Evento agregado exitosamente!');
+    });
+
+    // Verificar autenticación al cargar la página
+    window.onload = function() {
+      const currentUser = localStorage.getItem('currentUser');
+      const userProfilePic = document.getElementById('userProfilePic');
+      
+      if (currentUser) {
+        const userData = JSON.parse(currentUser);
+        const loginTime = new Date(userData.loginTime);
+        const now = new Date();
+        const timeDiff = (now - loginTime) / (1000 * 60 * 60);
+        
+        if (timeDiff < 24) {
+          userProfilePic.innerHTML = `
+            <div style="background: linear-gradient(45deg, #22262a, #6e7377); width: 2.5rem; height: 2.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; cursor: pointer;" onclick="logout()">
+              ${userData.email.charAt(0).toUpperCase()}
+            </div>
+          `;
+        } else {
+          localStorage.removeItem('currentUser');
+          window.location.href = 'login.html';
+        }
+      } else {
+        window.location.href = 'login.html';
+      }
+      
+      // Inicializar página
+      generateCalendar();
+      loadUpcomingEvents();
+    };
+
+    function logout() {
+      if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+        localStorage.removeItem('currentUser');
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+</body>
+</html>

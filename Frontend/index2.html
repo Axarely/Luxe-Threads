@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxe Threads - Catálogo</title>
+  <link rel="stylesheet" href="luxe-styles.css">
+</head>
+<body class="main-container">
+  <div class="layout-container">
+    <header class="navbar">
+      <div class="navbar-content">
+        <div class="navbar-logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+          <div style="width: 1rem; height: 1rem;">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z"
+                fill="currentColor"
+              ></path>
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z"
+                fill="currentColor"
+              ></path>
+            </svg>
+          </div>
+          <h2>Luxe Threads</h2>
+        </div>
+        <nav class="navbar-nav">
+          <a href="index3.html">Tus preferencias</a>
+          <a href="index2.html" class="active">Catálogo</a>
+          <a href="index4.html">Agenda</a>
+          <a href="index5.html">Carrito</a>
+        </nav>
+      </div>
+      <div class="navbar-actions">
+        <div class="search-container">
+          <input type="text" id="searchInput" class="search-input" placeholder="Buscar productos..." onkeyup="filterProducts()">
+        </div>
+        <div class="navbar-buttons">
+          <button class="btn btn-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M178,32c-20.65,0-38.73,8.88-50,23.89C116.73,40.88,98.65,32,78,32A62.07,62.07,0,0,0,16,94c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,220.66,240,164,240,94A62.07,62.07,0,0,0,178,32ZM128,206.8C109.74,196.16,32,147.69,32,94A46.06,46.06,0,0,1,78,48c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,147.61,146.24,196.15,128,206.8Z"></path>
+            </svg>
+          </button>
+          <button class="btn btn-icon" onclick="window.location.href='index5.html'">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM176,88a48,48,0,0,1-96,0,8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0Z"></path>
+            </svg>
+          </button>
+        </div>
+        <div id="userProfilePic" class="user-avatar"></div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="container">
+        <!-- Hero section del catálogo -->
+        <section class="catalog-hero">
+          <div class="hero-content">
+            <h1>Explora Nuestra Colección</h1>
+            <p>Descubre las últimas tendencias en moda de lujo, cuidadosamente seleccionadas para ti</p>
+          </div>
+          <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=800&h=400&fit=crop" alt="Fashion Collection">
+          </div>
+        </section>
+
+        <!-- Filtros y categorías -->
+        <section class="filters-section">
+          <div class="filters-header">
+            <h2>Filtrar por:</h2>
+            <div class="view-toggle">
+              <button class="view-btn active" onclick="setView('grid')" data-view="grid">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40ZM56,104V56h48v48Zm48,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136ZM56,200V152h48v48Zm144-96H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V120A16,16,0,0,0,200,104ZM152,168V120h48v48Zm48-128H152a16,16,0,0,0-16,16V88a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40ZM152,88V56h48V88Z"></path>
+                </svg>
+              </button>
+              <button class="view-btn" onclick="setView('list')" data-view="list">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M40,128a8,8,0,0,1,8-8H208a8,8,0,0,1,0,16H48A8,8,0,0,1,40,128ZM48,72H208a8,8,0,0,0,0-16H48a8,8,0,0,0,0,16ZM208,184H48a8,8,0,0,0,0,16H208a8,8,0,0,0,0-16Z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <div class="filters-content">
+            <div class="filter-group">
+              <label>Categoría:</label>
+              <select id="categoryFilter" onchange="filterProducts()">
+                <option value="">Todas las categorías</option>
+                <option value="mujer">Ropa para Mujer</option>
+                <option value="hombre">Ropa para Hombre</option>
+                <option value="accesorios">Accesorios</option>
+                <option value="zapatos">Zapatos</option>
+                <option value="joyeria">Joyería</option>
+              </select>
+            </div>
+            
+            <div class="filter-group">
+              <label>Precio:</label>
+              <select id="priceFilter" onchange="filterProducts()">
+                <option value="">Cualquier precio</option>
+                <option value="0-50">$0 - $50</option>
+                <option value="50-100">$50 - $100</option>
+                <option value="100-200">$100 - $200</option>
+                <option value="200+">$200+</option>
+              </select>
+            </div>
+            
+            <div class="filter-group">
+              <label>Ordenar por:</label>
+              <select id="sortFilter" onchange="sortProducts()">
+                <option value="featured">Destacados</option>
+                <option value="price-low">Precio: Menor a Mayor</option>
+                <option value="price-high">Precio: Mayor a Menor</option>
+                <option value="name">Nombre A-Z</option>
+                <option value="newest">Más Recientes</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Grid de productos -->
+        <section class="products-section">
+          <div class="section-header">
+            <h2>Nuestros Productos</h2>
+            <div class="results-count">
+              <span id="resultsCount">Mostrando todos los productos</span>
+            </div>
+          </div>
+          
+          <div id="productsGrid" class="products-grid view-grid">
+            <!-- Los productos se cargarán dinámicamente -->
+          </div>
+          
+          <!-- Botón cargar más -->
+          <div class="load-more-section">
+            <button id="loadMoreBtn" class="btn btn-outline" onclick="loadMoreProducts()">
+              Cargar Más Productos
+            </button>
+          </div>
+        </section>
+
+        <!-- Categorías destacadas -->
+        <section class="featured-categories">
+          <h2>Explora por Categoría</h2>
+          <div class="categories-grid">
+            <div class="category-card" onclick="filterByCategory('mujer')">
+              <div class="category-image">
+                <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=400&h=300&fit=crop" alt="Ropa para Mujer">
+              </div>
+              <div class="category-content">
+                <h3>Ropa para Mujer</h3>
+                <p>Elegancia y estilo en cada prenda</p>
+                <span class="category-count">45+ productos</span>
+              </div>
+            </div>
+
+            <div class="category-card" onclick="filterByCategory('hombre')">
+              <div class="category-image">
+                <img src="https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=400&h=300&fit=crop" alt="Ropa para Hombre">
+              </div>
+              <div class="category-content">
+                <h3>Ropa para Hombre</h3>
+                <p>Sofisticación masculina</p>
+                <span class="category-count">38+ productos</span>
+              </div>
+            </div>
+
+            <div class="category-card" onclick="filterByCategory('accesorios')">
+              <div class="category-image">
+                <img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=400&h=300&fit=crop" alt="Accesorios">
+              </div>
+              <div class="category-content">
+                <h3>Accesorios</h3>
+                <p>Detalles que marcan la diferencia</p>
+                <span class="category-count">25+ productos</span>
+              </div>
+            </div>
+
+            <div class="category-card" onclick="filterByCategory('zapatos')">
+              <div class="category-image">
+                <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=300&fit=crop" alt="Zapatos">
+              </div>
+              <div class="category-content">
+                <h3>Zapatos</h3>
+                <p>Comodidad y estilo para tus pasos</p>
+                <span class="category-count">32+ productos</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Ofertas especiales -->
+        <section class="special-offers">
+          <div class="offers-header">
+            <h2>🔥 Ofertas Especiales</h2>
+            <p>¡Por tiempo limitado!</p>
+          </div>
+          <div class="offers-grid">
+            <div class="offer-card">
+              <div class="offer-badge">-30%</div>
+              <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=300&h=400&fit=crop" alt="Blazer Elegante">
+              <div class="offer-content">
+                <h3>Blazer Elegante</h3>
+                <div class="price-section">
+                  <span class="original-price">$150.00</span>
+                  <span class="sale-price">$105.00</span>
+                </div>
+                <button class="btn btn-primary" onclick="addToCart('blazer-sale', 'Blazer Elegante', 105.00)">
+                  Agregar al Carrito
+                </button>
+              </div>
+            </div>
+
+            <div class="offer-card">
+              <div class="offer-badge">-25%</div>
+              <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&h=400&fit=crop" alt="Bolso de Diseñador">
+              <div class="offer-content">
+                <h3>Bolso de Diseñador</h3>
+                <div class="price-section">
+                  <span class="original-price">$120.00</span>
+                  <span class="sale-price">$90.00</span>
+                </div>
+                <button class="btn btn-primary" onclick="addToCart('bag-sale', 'Bolso de Diseñador', 90.00)">
+                  Agregar al Carrito
+                </button>
+              </div>
+            </div>
+
+            <div class="offer-card">
+              <div class="offer-badge">-40%</div>
+              <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300&h=400&fit=crop" alt="Sneakers Premium">
+              <div class="offer-content">
+                <h3>Sneakers Premium</h3>
+                <div class="price-section">
+                  <span class="original-price">$180.00</span>
+                  <span class="sale-price">$108.00</span>
+                </div>
+                <button class="btn btn-primary" onclick="addToCart('sneakers-sale', 'Sneakers Premium', 108.00)">
+                  Agregar al Carrito
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Luxe Threads</h3>
+            <p>Tu destino para la moda de lujo</p>
+          </div>
+          <div class="footer-section">
+            <h4>Enlaces</h4>
+            <ul>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="index2.html">Catálogo</a></li>
+              <li><a href="index3.html">Preferencias</a></li>
+              <li><a href="index4.html">Agenda</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Contacto</h4>
+            <p>Email: info@luxethreads.com</p>
+            <p>Teléfono: +1 234 567 8900</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Base de datos de productos
+    const allProducts = [
+      // Ropa para Mujer
+      { id: 'dress-1', name: 'Vestido Elegante Negro', price: 89.99, category: 'mujer', image: 'https://images.unsplash.com/photo-1566479179817-c8f78f98c200?w=300&h=400&fit=crop', featured: true },
+      { id: 'blouse-1', name: 'Blusa de Seda Blanca', price: 65.99, category: 'mujer', image: 'https://images.unsplash.com/photo-1551232864-3f0890e580d9?w=300&h=400&fit=crop' },
+      { id: 'skirt-1', name: 'Falda Midi Plisada', price: 45.99, category: 'mujer', image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=300&h=400&fit=crop' },
+      { id: 'jacket-1', name: 'Chaqueta de Cuero', price: 199.99, category: 'mujer', image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&h=400&fit=crop', featured: true },
+      
+      // Ropa para Hombre
+      { id: 'shirt-1', name: 'Camisa Oxford Azul', price: 55.99, category: 'hombre', image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=300&h=400&fit=crop' },
+      { id: 'pants-1', name: 'Pantalón Chino Beige', price: 75.99, category: 'hombre', image: 'https://images.unsplash.com/photo-1624378515195-6bbdb73dff1a?w=300&h=400&fit=crop', featured: true },
+      { id: 'sweater-1', name: 'Suéter de Lana Gris', price: 95.99, category: 'hombre', image: 'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=300&h=400&fit=crop' },
+      { id: 'blazer-1', name: 'Blazer Marino Formal', price: 155.99, category: 'hombre', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=400&fit=crop' },
+      
+      // Accesorios
+      { id: 'bag-1', name: 'Bolso de Mano Premium', price: 125.99, category: 'accesorios', image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&h=400&fit=crop', featured: true },
+      { id: 'belt-1', name: 'Cinturón de Cuero Italiano', price: 85.99, category: 'accesorios', image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&h=400&fit=crop' },
+      { id: 'scarf-1', name: 'Bufanda de Seda Estampada', price: 39.99, category: 'accesorios', image: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=300&h=400&fit=crop' },
+      { id: 'sunglasses-1', name: 'Gafas de Sol Aviador', price: 149.99, category: 'accesorios', image: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=300&h=400&fit=crop' },
+      
+      // Zapatos
+      { id: 'heels-1', name: 'Tacones Negros Clásicos', price: 129.99, category: 'zapatos', image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=300&h=400&fit=crop' },
+      { id: 'sneakers-1', name: 'Sneakers Blancos Premium', price: 109.99, category: 'zapatos', image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300&h=400&fit=crop', featured: true },
+      { id: 'boots-1', name: 'Botas Chelsea Marrones', price: 189.99, category: 'zapatos', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=300&h=400&fit=crop' },
+      { id: 'flats-1', name: 'Bailarinas de Piel', price: 79.99, category: 'zapatos', image: 'https://images.unsplash.com/photo-1535043934128-cf0b28d52f95?w=300&h=400&fit=crop' },
+      
+      // Joyería
+      { id: 'necklace-1', name: 'Collar de Perlas Clásico', price: 299.99, category: 'joyeria', image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=300&h=400&fit=crop', featured: true },
+      { id: 'earrings-1', name: 'Aretes de Diamante', price: 450.99, category: 'joyeria', image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=300&h=400&fit=crop' },
+      { id: 'watch-1', name: 'Reloj de Lujo Dorado', price: 799.99, category: 'joyeria', image: 'https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=300&h=400&fit=crop' },
+      { id: 'bracelet-1', name: 'Pulsera de Plata', price: 159.99, category: 'joyeria', image: 'https://images.unsplash.com/photo-1603561596112-db1d3da4b7f4?w=300&h=400&fit=crop' }
+    ];
+
+    let filteredProducts = [...allProducts];
+    let displayedProducts = [];
+    let currentView = 'grid';
+    let productsPerPage = 12;
+    let currentPage = 1;
+
+    function loadProducts() {
+      const startIndex = (currentPage - 1) * productsPerPage;
+      const endIndex = startIndex + productsPerPage;
+      const productsToShow = filteredProducts.slice(startIndex, endIndex);
+      
+      if (currentPage === 1) {
+        displayedProducts = productsToShow;
+      } else {
+        displayedProducts = [...displayedProducts, ...productsToShow];
+      }
+      
+      renderProducts();
+      updateLoadMoreButton();
+      updateResultsCount();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      grid.className = `products-grid view-${currentView}`;
+      
+      grid.innerHTML = displayedProducts.map(product => `
+        <div class="product-card ${currentView === 'list' ? 'list-view' : ''}">
+          <div class="product-image">
+            <img src="${product.image}" alt="${product.name}" loading="lazy">
+            <div class="product-overlay">
+              <button class="product-quick-view" onclick="quickView('${product.id}')">Vista Rápida</button>
+              <button class="product-favorite" onclick="toggleFavorite('${product.id}')">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M178,32c-20.65,0-38.73,8.88-50,23.89C116.73,40.88,98.65,32,78,32A62.07,62.07,0,0,0,16,94c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,220.66,240,164,240,94A62.07,62.07,0,0,0,178,32ZM128,206.8C109.74,196.16,32,147.69,32,94A46.06,46.06,0,0,1,78,48c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,147.61,146.24,196.15,128,206.8Z"></path>
+                </svg>
+              </button>
+            </div>
+            ${product.featured ? '<div class="featured-badge">Destacado</div>' : ''}
+          </div>
+          <div class="product-info">
+            <h3>${product.name}</h3>
+            <p class="product-price">$${product.price.toFixed(2)}</p>
+            <div class="product-rating">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-count">(${Math.floor(Math.random() * 50) + 10})</span>
+            </div>
+            <button class="btn btn-primary" onclick="addToCart('${product.id}', '${product.name}', ${product.price})">
+              Agregar al Carrito
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterProducts() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const category = document.getElementById('categoryFilter').value;
+      const priceRange = document.getElementById('priceFilter').value;
+      
+      filteredProducts = allProducts.filter(product => {
+        const matchesSearch = product.name.toLowerCase().includes(searchTerm);
+        const matchesCategory = !category || product.category === category;
+        
+        let matchesPrice = true;
+        if (priceRange) {
+          if (priceRange === '0-50') matchesPrice = product.price <= 50;
+          else if (priceRange === '50-100') matchesPrice = product.price > 50 && product.price <= 100;
+          else if (priceRange === '100-200') matchesPrice = product.price > 100 && product.price <= 200;
+          else if (priceRange === '200+') matchesPrice = product.price > 200;
+        }
+        
+        return matchesSearch && matchesCategory && matchesPrice;
+      });
+      
+      currentPage = 1;
+      loadProducts();
+    }
+
+    function sortProducts() {
+      const sortBy = document.getElementById('sortFilter').value;
+      
+      switch (sortBy) {
+        case 'price-low':
+          filteredProducts.sort((a, b) => a.price - b.price);
+          break;
+        case 'price-high':
+          filteredProducts.sort((a, b) => b.price - a.price);
+          break;
+        case 'name':
+          filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+          break;
+        case 'newest':
+          filteredProducts.sort((a, b) => b.id.localeCompare(a.id));
+          break;
+        default: // featured
+          filteredProducts.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      }
+      
+      currentPage = 1;
+      loadProducts();
+    }
+
+    function setView(view) {
+      currentView = view;
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === view);
+      });
+      renderProducts();
+    }
+
+    function loadMoreProducts() {
+      currentPage++;
+      loadProducts();
+    }
+
+    function updateLoadMoreButton() {
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+      const hasMore = displayedProducts.length < filteredProducts.length;
+      loadMoreBtn.style.display = hasMore ? 'block' : 'none';
+    }
+
+    function updateResultsCount() {
+      const resultsCount = document.getElementById('resultsCount');
+      const total = filteredProducts.length;
+      const showing = Math.min(displayedProducts.length, total);
+      
+      if (total === allProducts.length) {
+        resultsCount.textContent = `Mostrando ${showing} de ${total} productos`;
+      } else {
+        resultsCount.textContent = `Mostrando ${showing} de ${total} productos filtrados`;
+      }
+    }
+
+    function filterByCategory(category) {
+      document.getElementById('categoryFilter').value = category;
+      filterProducts();
+      document.querySelector('.products-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function quickView(productId) {
+      const product = allProducts.find(p => p.id === productId);
+      alert(`Vista rápida: ${product.name}\nPrecio: $${product.price}\n\nEn una aplicación real, esto abriría un modal con más detalles del producto.`);
+    }
+
+    function toggleFavorite(productId) {
+      let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+      const index = favorites.indexOf(productId);
+      
+      if (index > -1) {
+        favorites.splice(index, 1);
+        alert('Producto eliminado de favoritos');
+      } else {
+        favorites.push(productId);
+        alert('Producto agregado a favoritos');
+      }
+      
+      localStorage.setItem('favorites', JSON.stringify(favorites));
+    }
+
+    function addToCart(id, name, price) {
+      let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const existingItem = cart.find(item => item.id === id);
+      
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ id, name, price, quantity: 1 });
+      }
+      
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`${name} agregado al carrito!`);
+    }
+
+    // Verificar autenticación al cargar la página
+    window.onload = function() {
+      const currentUser = localStorage.getItem('currentUser');
+      const userProfilePic = document.getElementById('userProfilePic');
+      
+      if (currentUser) {
+        const userData = JSON.parse(currentUser);
+        const loginTime = new Date(userData.loginTime);
+        const now = new Date();
+        const timeDiff = (now - loginTime) / (1000 * 60 * 60);
+        
+        if (timeDiff < 24) {
+          userProfilePic.innerHTML = `
+            <div style="background: linear-gradient(45deg, #22262a, #6e7377); width: 2.5rem; height: 2.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; cursor: pointer;" onclick="logout()">
+              ${userData.email.charAt(0).toUpperCase()}
+            </div>
+          `;
+        } else {
+          localStorage.removeItem('currentUser');
+          window.location.href = 'login.html';
+        }
+      } else {
+        window.location.href = 'login.html';
+      }
+      
+      // Cargar productos iniciales
+      loadProducts();
+    };
+
+    function logout() {
+      if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+        localStorage.removeItem('currentUser');
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+</body>
+</html>

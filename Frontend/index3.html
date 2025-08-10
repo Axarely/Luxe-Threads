@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxe Threads - Tus Preferencias</title>
+  <link rel="stylesheet" href="luxe-styles.css">
+</head>
+<body class="main-container">
+  <div class="layout-container">
+    <header class="navbar">
+      <div class="navbar-content">
+        <div class="navbar-logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+          <div style="width: 1rem; height: 1rem;">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z"
+                fill="currentColor"
+              ></path>
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z"
+                fill="currentColor"
+              ></path>
+            </svg>
+          </div>
+          <h2>Luxe Threads</h2>
+        </div>
+        <nav class="navbar-nav">
+          <a href="index3.html" class="active">Tus preferencias</a>
+          <a href="index2.html">Catálogo</a>
+          <a href="index4.html">Agenda</a>
+          <a href="index5.html">Carrito</a>
+        </nav>
+      </div>
+      <div class="navbar-actions">
+        <div class="search-container">
+          <input type="text" class="search-input" placeholder="Buscar...">
+        </div>
+        <div class="navbar-buttons">
+          <button class="btn btn-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M178,32c-20.65,0-38.73,8.88-50,23.89C116.73,40.88,98.65,32,78,32A62.07,62.07,0,0,0,16,94c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,220.66,240,164,240,94A62.07,62.07,0,0,0,178,32ZM128,206.8C109.74,196.16,32,147.69,32,94A46.06,46.06,0,0,1,78,48c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,147.61,146.24,196.15,128,206.8Z"></path>
+            </svg>
+          </button>
+          <button class="btn btn-icon" onclick="window.location.href='index5.html'">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM176,88a48,48,0,0,1-96,0,8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0Z"></path>
+            </svg>
+          </button>
+        </div>
+        <div id="userProfilePic" class="user-avatar"></div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="container">
+        <h1 class="page-title">Tus Preferencias de Estilo</h1>
+        <p style="margin-bottom: 2rem; color: #6e7377; font-size: 1.125rem;">
+          Personaliza tu experiencia de compra configurando tus preferencias de estilo
+        </p>
+
+        <form id="preferencesForm" class="preferences-form">
+          <!-- Información Personal -->
+          <div class="form-section">
+            <h2>Información Personal</h2>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName" class="form-label">Nombre Completo</label>
+                <input type="text" id="fullName" name="fullName" class="form-input" placeholder="Tu nombre completo">
+              </div>
+              <div class="form-group">
+                <label for="phone" class="form-label">Teléfono</label>
+                <input type="tel" id="phone" name="phone" class="form-input" placeholder="+1 234 567 8900">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="address" class="form-label">Dirección</label>
+              <textarea id="address" name="address" class="form-input" rows="3" placeholder="Tu dirección completa"></textarea>
+            </div>
+          </div>
+
+          <!-- Preferencias de Estilo -->
+          <div class="form-section">
+            <h2>Preferencias de Estilo</h2>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="style" class="form-label">Estilo Preferido</label>
+                <select id="style" name="style" class="form-input">
+                  <option value="">Selecciona tu estilo</option>
+                  <option value="casual">Casual</option>
+                  <option value="elegante">Elegante</option>
+                  <option value="deportivo">Deportivo</option>
+                  <option value="bohemio">Bohemio</option>
+                  <option value="minimalista">Minimalista</option>
+                  <option value="vintage">Vintage</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="colors" class="form-label">Colores Favoritos</label>
+                <select id="colors" name="colors" class="form-input">
+                  <option value="">Selecciona colores</option>
+                  <option value="neutros">Neutros (Negro, Blanco, Gris)</option>
+                  <option value="calidos">Cálidos (Rojo, Naranja, Amarillo)</option>
+                  <option value="frios">Fríos (Azul, Verde, Púrpura)</option>
+                  <option value="pasteles">Pasteles</option>
+                  <option value="vibrantes">Vibrantes</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="brands" class="form-label">Marcas Preferidas</label>
+              <input type="text" id="brands" name="brands" class="form-input" placeholder="Ej: Nike, Zara, H&M (separadas por comas)">
+            </div>
+          </div>
+
+          <!-- Medidas Corporales -->
+          <div class="form-section">
+            <h2>Medidas Corporales</h2>
+            <p style="color: #6e7377; margin-bottom: 1rem;">
+              Estas medidas nos ayudarán a recomendarte las tallas correctas
+            </p>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="measure1" class="form-label">Busto/Pecho (cm)</label>
+                <input type="number" id="measure1" name="measure1" class="form-input" placeholder="90">
+              </div>
+              <div class="form-group">
+                <label for="measure2" class="form-label">Cintura (cm)</label>
+                <input type="number" id="measure2" name="measure2" class="form-input" placeholder="75">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="measure3" class="form-label">Cadera (cm)</label>
+                <input type="number" id="measure3" name="measure3" class="form-input" placeholder="95">
+              </div>
+              <div class="form-group">
+                <label for="measure4" class="form-label">Altura (cm)</label>
+                <input type="number" id="measure4" name="measure4" class="form-input" placeholder="170">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar Preferencias</button>
+            <button type="button" class="btn btn-outline" onclick="loadPreferences()">Cargar Datos Guardados</button>
+          </div>
+        </form>
+
+        <div id="messageDiv" style="margin-top: 1rem; text-align: center; font-weight: 500;"></div>
+
+        <!-- Recomendaciones basadas en preferencias -->
+        <section class="recommendations-section" style="margin-top: 3rem;">
+          <h2>Recomendaciones Para Ti</h2>
+          <div id="recommendationsGrid" class="products-grid">
+            <!-- Las recomendaciones se cargarán dinámicamente -->
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Luxe Threads</h3>
+            <p>Tu destino para la moda de lujo personalizada</p>
+          </div>
+          <div class="footer-section">
+            <h4>Enlaces</h4>
+            <ul>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="index2.html">Ropa</a></li>
+              <li><a href="index3.html">Preferencias</a></li>
+              <li><a href="index4.html">Agenda</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Contacto</h4>
+            <p>Email: info@luxethreads.com</p>
+            <p>Teléfono: +1 234 567 8900</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Guardar preferencias
+    document.getElementById('preferencesForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(this);
+      const preferences = {};
+      
+      for (let [key, value] of formData.entries()) {
+        preferences[key] = value;
+      }
+      
+      // Guardar en localStorage
+      localStorage.setItem('userPreferences', JSON.stringify(preferences));
+      
+      const messageDiv = document.getElementById('messageDiv');
+      messageDiv.style.color = '#22c55e';
+      messageDiv.textContent = '¡Preferencias guardadas exitosamente!';
+      
+      // Cargar recomendaciones basadas en las preferencias
+      loadRecommendations(preferences);
+      
+      setTimeout(() => {
+        messageDiv.textContent = '';
+      }, 3000);
+    });
+
+    // Cargar preferencias guardadas
+    function loadPreferences() {
+      const saved = localStorage.getItem('userPreferences');
+      if (saved) {
+        const preferences = JSON.parse(saved);
+        
+        // Llenar el formulario con los datos guardados
+        Object.keys(preferences).forEach(key => {
+          const element = document.getElementById(key);
+          if (element) {
+            element.value = preferences[key];
+          }
+        });
+        
+        const messageDiv = document.getElementById('messageDiv');
+        messageDiv.style.color = '#22c55e';
+        messageDiv.textContent = 'Preferencias cargadas correctamente';
+        
+        setTimeout(() => {
+          messageDiv.textContent = '';
+        }, 3000);
+        
+        loadRecommendations(preferences);
+      } else {
+        const messageDiv = document.getElementById('messageDiv');
+        messageDiv.style.color = '#ef4444';
+        messageDiv.textContent = 'No hay preferencias guardadas';
+        
+        setTimeout(() => {
+          messageDiv.textContent = '';
+        }, 3000);
+      }
+    }
+
+    // Cargar recomendaciones basadas en preferencias
+    function loadRecommendations(preferences) {
+      const grid = document.getElementById('recommendationsGrid');
+      
+      // Productos de ejemplo basados en preferencias
+      const allProducts = [
+        {
+          id: 'casual-tshirt',
+          name: 'Camiseta Casual Premium',
+          price: 35.99,
+          image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&h=400&fit=crop',
+          style: 'casual',
+          colors: 'neutros'
+        },
+        {
+          id: 'elegant-dress',
+          name: 'Vestido Elegante',
+          price: 89.99,
+          image: 'https://images.unsplash.com/photo-1566479179817-c8f78f98c200?w=300&h=400&fit=crop',
+          style: 'elegante',
+          colors: 'neutros'
+        },
+        {
+          id: 'sport-jacket',
+          name: 'Chaqueta Deportiva',
+          price: 65.99,
+          image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300&h=400&fit=crop',
+          style: 'deportivo',
+          colors: 'vibrantes'
+        },
+        {
+          id: 'minimal-blazer',
+          name: 'Blazer Minimalista',
+          price: 120.99,
+          image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=300&h=400&fit=crop',
+          style: 'minimalista',
+          colors: 'neutros'
+        }
+      ];
+      
+      // Filtrar productos basados en preferencias
+      let recommendedProducts = allProducts;
+      
+      if (preferences.style) {
+        recommendedProducts = recommendedProducts.filter(product => 
+          product.style === preferences.style
+        );
+      }
+      
+      if (preferences.colors && recommendedProducts.length === 0) {
+        recommendedProducts = allProducts.filter(product => 
+          product.colors === preferences.colors
+        );
+      }
+      
+      if (recommendedProducts.length === 0) {
+        recommendedProducts = allProducts.slice(0, 3);
+      }
+      
+      // Generar HTML para las recomendaciones
+      grid.innerHTML = recommendedProducts.map(product => `
+        <div class="product-card">
+          <div class="product-image">
+            <img src="${product.image}" alt="${product.name}">
+            <button class="product-favorite">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M178,32c-20.65,0-38.73,8.88-50,23.89C116.73,40.88,98.65,32,78,32A62.07,62.07,0,0,0,16,94c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,220.66,240,164,240,94A62.07,62.07,0,0,0,178,32ZM128,206.8C109.74,196.16,32,147.69,32,94A46.06,46.06,0,0,1,78,48c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,147.61,146.24,196.15,128,206.8Z"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="product-info">
+            <h3>${product.name}</h3>
+            <p>$${product.price}</p>
+            <button class="btn btn-primary" onclick="addToCart('${product.id}', '${product.name}', ${product.price})">
+              Agregar al Carrito
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Función para agregar al carrito
+    function addToCart(id, name, price) {
+      let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      
+      const existingItem = cart.find(item => item.id === id);
+      
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({
+          id: id,
+          name: name,
+          price: price,
+          quantity: 1
+        });
+      }
+      
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`${name} agregado al carrito!`);
+    }
+
+    // Verificar autenticación y cargar datos al iniciar
+    window.onload = function() {
+      const currentUser = localStorage.getItem('currentUser');
+      const userProfilePic = document.getElementById('userProfilePic');
+      
+      if (currentUser) {
+        const userData = JSON.parse(currentUser);
+        const loginTime = new Date(userData.loginTime);
+        const now = new Date();
+        const timeDiff = (now - loginTime) / (1000 * 60 * 60);
+        
+        if (timeDiff < 24) {
+          userProfilePic.innerHTML = `
+            <div style="background: linear-gradient(45deg, #22262a, #6e7377); width: 2.5rem; height: 2.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; cursor: pointer;" onclick="logout()">
+              ${userData.email.charAt(0).toUpperCase()}
+            </div>
+          `;
+          
+          // Cargar preferencias automáticamente si existen
+          const saved = localStorage.getItem('userPreferences');
+          if (saved) {
+            loadRecommendations(JSON.parse(saved));
+          }
+        } else {
+          localStorage.removeItem('currentUser');
+          window.location.href = 'login.html';
+        }
+      } else {
+        window.location.href = 'login.html';
+      }
+    };
+
+    function logout() {
+      if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+        localStorage.removeItem('currentUser');
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+</body>
+</html>

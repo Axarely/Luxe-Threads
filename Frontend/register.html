@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxe Threads - Registro</title>
+  <link rel="stylesheet" href="luxe-styles.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+          <div style="width: 1.5rem; height: 1.5rem;">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z"
+              fill="#22262a"
+            ></path>
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z"
+              fill="#22262a"
+            ></path>
+          </svg>
+        </div>
+        <h1>Luxe Threads</h1>
+      </div>
+      <h2 class="text-xl" style="color: #6e7377;">Crear Cuenta</h2>
+    </div>
+
+    <form id="registroForm" class="auth-form">
+      <div class="form-group">
+        <label for="nombre" class="form-label">
+          Nombre completo
+        </label>
+        <input 
+          type="text" 
+          name="nombre" 
+          id="nombre"
+          placeholder="Tu nombre" 
+          required
+          class="form-input"
+        >
+      </div>
+      
+      <div class="form-group">
+        <label for="correo" class="form-label">
+          Correo electrónico
+        </label>
+        </label>
+        <input 
+          type="email" 
+          name="correo" 
+          id="correo"
+          placeholder="tu@email.com" 
+          required
+          class="form-input"
+        >
+      </div>
+      
+      <div class="form-group">
+        <label for="contrasena" class="form-label">
+          Contraseña
+        </label>
+        <input 
+          type="password" 
+          name="contrasena" 
+          id="contrasena"
+          placeholder="••••••••" 
+          required
+          class="form-input"
+        >
+      </div>
+      
+      <div class="form-group">
+        <label for="confirmarContrasena" class="form-label">
+          Confirmar contraseña
+        </label>
+        <input 
+          type="password" 
+          name="confirmarContrasena" 
+          id="confirmarContrasena"
+          placeholder="••••••••" 
+          required
+          class="form-input"
+        >
+      </div>
+      
+      <button type="submit" class="btn btn-primary w-full">
+        Crear Cuenta
+      </button>
+    </form>
+    
+    <div class="auth-links">
+      <p style="color: #6e7377; font-size: 0.875rem;">
+        ¿Ya tienes cuenta? 
+        <a href="login.html">Inicia sesión aquí</a>
+      </p>
+      <p style="margin-top: 1rem;">
+        <a href="index.html" style="color: #6e7377; font-size: 0.875rem; text-decoration: none;">
+          ← Volver al inicio
+        </a>
+      </p>
+    </div>
+    
+    <p id="registroMsg" style="margin-top: 1rem; text-align: center; font-size: 0.875rem; font-weight: 500;"></p>
+  </div>
+
+  <script>
+    // Backend API URL
+    const API_URL = 'http://localhost:3000';
+    
+    document.getElementById('registroForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const name = this.nombre.value.trim();
+      const email = this.correo.value.trim();
+      const pass = this.contrasena.value;
+      const confirmPass = this.confirmarContrasena.value;
+      
+      const msgElement = document.getElementById('registroMsg');
+      
+      // Validaciones
+      if (pass !== confirmPass) {
+        msgElement.style.color = '#ef4444';
+        msgElement.textContent = 'Las contraseñas no coinciden.';
+        return;
+      }
+      
+      if (pass.length < 6) {
+        msgElement.style.color = '#ef4444';
+        msgElement.textContent = 'La contraseña debe tener al menos 6 caracteres.';
+        return;
+      }
+      
+      msgElement.textContent = 'Creando cuenta...';
+      msgElement.style.color = '#6e7377';
+      
+      try {
+        // Verificar en localStorage si el email ya existe
+        let users = JSON.parse(localStorage.getItem('users') || '[]');
+        const userExists = users.find(u => u.email === email);
+        
+        if (userExists) {
+          throw new Error('El email ya está registrado');
+        }
+        
+        // Crear nuevo usuario
+        const newUser = {
+          id: Date.now(), // ID único basado en timestamp
+          name: name,
+          email: email,
+          pass: pass,
+          createdAt: new Date().toISOString()
+        };
+        
+        // Agregar a la lista de usuarios
+        users.push(newUser);
+        localStorage.setItem('users', JSON.stringify(users));
+        
+        msgElement.style.color = '#22c55e';
+        msgElement.textContent = '¡Cuenta creada exitosamente!';
+        
+        // Limpiar formulario
+        this.reset();
+        
+        // Redirigir al login después de 1.5 segundos
+        setTimeout(() => { 
+          window.location.href = 'login.html'; 
+        }, 1500);
+        
+      } catch (error) {
+        console.error('Error:', error);
+        msgElement.style.color = '#ef4444';
+        msgElement.textContent = error.message || 'Error al crear la cuenta.';
+      }
+    });
+    
+    // Verificar si ya hay una sesión activa
+    window.onload = function() {
+      const currentUser = localStorage.getItem('currentUser');
+      if (currentUser) {
+        const userData = JSON.parse(currentUser);
+        const loginTime = new Date(userData.loginTime);
+        const now = new Date();
+        const timeDiff = (now - loginTime) / (1000 * 60 * 60); // horas
+        
+        // Si la sesión es menor a 24 horas, redirigir automáticamente
+        if (timeDiff < 24) {
+          window.location.href = 'index2.html';
+        } else {
+          localStorage.removeItem('currentUser');
+        }
+      }
+    };
+  </script>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Luxe Threads</h3>
+          <p>Tu destino para la moda de lujo personalizada</p>
+        </div>
+        <div class="footer-section">
+          <h4>Enlaces</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="index2.html">Catálogo</a></li>
+            <li><a href="index3.html">Preferencias</a></li>
+            <li><a href="index4.html">Agenda</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contacto</h4>
+          <p>Email: info@luxethreads.com</p>
+          <p>Teléfono: +1 234 567 8900</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
